@@ -83,10 +83,30 @@ html { scroll-behavior: smooth; }
 .thath-wordmark { height: 30px; width: auto; display: block; }
 .thath-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
 .thath-hero-photo { position: relative; justify-self: center; }
-.thath-hero-photo img {
+.thath-hero-photo .thath-face {
   width: min(340px, 78vw); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
   border: 6px solid #fff; box-shadow: 0 20px 60px -15px rgba(79, 70, 229, 0.45);
 }
+.thath-face-wrap { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.thath-face-wrap:focus-visible { outline: 3px solid #a855f7; outline-offset: 6px; border-radius: 50%; }
+.thath-face-wrap .thath-face { display: block; }
+.thath-glasses {
+  position: absolute; left: 42%; top: -12%; width: 37.5%; height: auto;
+  transform: translate(-50%, -50%) rotate(2deg); opacity: 0; pointer-events: none;
+  image-rendering: pixelated;
+  transition: top .9s cubic-bezier(.34, 1.45, .5, 1), opacity .25s ease;
+}
+.thath-face-wrap.dwi .thath-glasses { top: 52%; opacity: 1; }
+.thath-dwi {
+  position: absolute; right: -14%; top: 4%; z-index: 3; pointer-events: none;
+  font-family: 'Bangers', 'Impact', sans-serif; font-size: clamp(1.5rem, 5.5vw, 2.4rem); letter-spacing: .04em;
+  color: #111; background: #fde047; padding: .35rem .9rem .3rem;
+  border: 4px solid #111; border-radius: .4rem; box-shadow: 6px 6px 0 #111;
+  clip-path: none; transform: rotate(7deg) scale(0); transform-origin: left bottom; opacity: 0;
+  transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), opacity .1s;
+}
+.thath-dwi::after { content: ''; position: absolute; left: 14px; bottom: -22px; border: 12px solid transparent; border-top: 14px solid #111; border-bottom: 0; border-right-width: 4px; transform: rotate(8deg); }
+.thath-face-wrap.dwi.dwi-pop .thath-dwi { transform: rotate(7deg) scale(1); opacity: 1; }
 .thath-hero-photo .thath-sticker {
   position: absolute; right: -10px; bottom: 18px; transform: rotate(-8deg);
   background: #fde047; color: #1c1917; font-weight: 800; font-size: 0.85rem;

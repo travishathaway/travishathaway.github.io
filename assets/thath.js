@@ -1,6 +1,6 @@
 /* thath inc. — site behavior.
-   Confetti policy: exactly three buttons may fire it (hero CTA, "do not press",
-   contact form submit). Nothing else. */
+   Confetti policy: three buttons (hero CTA, "do not press", contact form submit)
+   plus one hidden easter egg (clicking the profile photo). Nothing else. */
 (function () {
   'use strict';
 
@@ -58,6 +58,37 @@
       party(true);
       setTimeout(function () { window.location.href = YOUTUBE; }, 1200);
     });
+
+    // Hidden easter egg: click the face -> sunglasses drop in, confetti + comic caption.
+    var face = document.getElementById('thath-face');
+    if (face) {
+      var glasses = face.querySelector('.thath-glasses');
+      var toggleFace = function () {
+        if (face.classList.contains('dwi')) {            // second click: take them off again
+          face.classList.remove('dwi-pop');
+          face.classList.remove('dwi');
+          return;
+        }
+        face.classList.add('dwi');
+        var done = false;
+        var finish = function () {
+          if (done || !face.classList.contains('dwi')) return;
+          done = true;
+          face.classList.add('dwi-pop');
+          party(true);
+        };
+        glasses.addEventListener('transitionend', function h(e) {
+          if (e.propertyName !== 'top') return;
+          glasses.removeEventListener('transitionend', h);
+          finish();
+        });
+        setTimeout(finish, 1200);                         // fallback if no transition fires
+      };
+      face.addEventListener('click', toggleFace);
+      face.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFace(); }
+      });
+    }
 
     // Cookie banner
     var cookie = document.getElementById('thath-cookie');
