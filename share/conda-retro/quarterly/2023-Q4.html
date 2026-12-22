@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2023-Q4 · conda</title>
+<script>try{const t=localStorage.getItem('ghj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#ffffff;--ink:#191919;--ink-2:#666666;
+--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--accent:#257de0;--good:#006c10;--bad:#b42324;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--div-up:#257de0;--div-down:#ec4647;
+--seq0:#f1f6fd;--seq1:#cce3fd;--seq2:#84b9f3;--seq3:#338ced;--seq4:#1b64be;--seq5:#0e3d7e}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#0b0b0b;
+--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--accent:#338ced;--good:#53c556;--bad:#eb6263;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+--div-up:#338ced;--div-down:#eb6263;--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;
+--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--accent:#338ced;--good:#53c556;--bad:#eb6263;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--div-up:#338ced;--div-down:#eb6263;
+--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2);margin-bottom:22px}
+nav.top .sp{flex:1}
+.theme{border:1px solid var(--ring);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.eyebrow{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:0 0 22px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--ink-2);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.hero{border-left:4px solid var(--accent)}
+.hero .headline{font-size:19px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.hero p{margin:0 0 10px}
+.muted{color:var(--ink-2)}
+.pending{color:var(--ink-2);font-style:italic}
+ul.clean{margin:6px 0 0;padding-left:20px}ul.clean li{margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650;line-height:1.1}
+.tile .l{font-size:13px;color:var(--ink-2);margin-top:4px}
+.tile .d{font-size:12px;margin-top:4px;color:var(--ink-2)}
+.tile .d.up{color:var(--good)}.tile .d.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.grid2{margin-bottom:18px}.grid2 .card{margin:0}
+.chart{width:100%;height:300px}
+.chart.tall{height:380px}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item{padding:10px 0;border-bottom:1px solid var(--grid)}.item:last-child{border-bottom:0}
+.item .t{font-weight:550}
+.item .m{font-size:13px;color:var(--ink-2)}
+.item .why{margin-top:4px}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--ring);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;color:var(--ink-2)}
+.add{color:var(--good)}.del{color:var(--bad)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.qgrid .card{margin:0}
+footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
+@media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
+
+/* Custom report styling: loaded via "custom_css" in config.json and inlined into every page. */
+@font-face{font-family:'Nunito';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/nunito/nunito-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/nunito/nunito-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--page:#f7f8f7;--surface:#ffffff;--ink:#181c17;--ink-2:#545c52;--grid:#eef0ee;--axis:#c2c8c1;--ring:#dde1dd;--accent:#2a6f1b;--good:#2a6f1b;--bad:#b42324;--s1:#379022;--s2:#8a5a00;--s3:#1eb59a;--s4:#545c52;--div-up:#379022;--div-down:#ec4647;--seq0:#ebf7e9;--seq1:#bfe4b6;--seq2:#a5d999;--seq3:#43b02a;--seq4:#2a6f1b;--seq5:#112d0b;--gradient-primary:linear-gradient(94.57deg,#43b02a 2.23%,#1eb59a 66.08%);--font-body:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--font-heading:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#0d0f0c;--surface:#181c17;--ink:#f7f8f7;--ink-2:#c2c8c1;--grid:#262b25;--axis:#3d443b;--ring:#262b25;--accent:#43b02a;--good:#a5d999;--bad:#eb6263;--s1:#43b02a;--s2:#e0b062;--s3:#1eb59a;--s4:#98a196;--div-up:#43b02a;--div-down:#eb6263;--seq0:#262b25;--seq1:#1e5013;--seq2:#2a6f1b;--seq3:#379022;--seq4:#43b02a;--seq5:#a5d999}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d0f0c;--surface:#181c17;--ink:#f7f8f7;--ink-2:#c2c8c1;--grid:#262b25;--axis:#3d443b;--ring:#262b25;--accent:#43b02a;--good:#a5d999;--bad:#eb6263;--s1:#43b02a;--s2:#e0b062;--s3:#1eb59a;--s4:#98a196;--div-up:#43b02a;--div-down:#eb6263;--seq0:#262b25;--seq1:#1e5013;--seq2:#2a6f1b;--seq3:#379022;--seq4:#43b02a;--seq5:#a5d999}
+body{font-family:var(--font-body)}
+h1,h2,h3,.tile .v{font-family:var(--font-heading);font-weight:800}
+h1::after{content:'';display:block;width:96px;height:5px;border-radius:3px;background:var(--gradient-primary);margin:12px 0 4px}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+.hero{border-left-color:var(--accent)}
+.card,.tile{border-radius:12px}
+th{font-weight:600}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
+</head><body><div class="wrap">
+<nav class="top"><a href="../index.html">All reports</a> · <a href="../yearly/2023.html">2023 in review</a> · <a href="2023-Q3.html">← 2023-Q3</a> · <a href="2024-Q1.html">2024-Q1 →</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<p class="eyebrow">conda · Quarterly review · 2023-Q4</p>
+<h1>travishathaway: 2023 Q4</h1>
+<p class="sub">Mon 02 Oct – Sun 31 Dec 2023 · 13 of 13 weeks collected · conda, conda-incubator</p>
+<section class="card hero"><p class="headline">Shipped conda-auth&#x27;s authentication features and rolled conda-sphinx-theme out across the conda docs.</p><p>This was the highest-volume quarter: 30 merged PRs, 34 issues opened and 24 closed. October delivered conda-auth&#x27;s docs website, testing infrastructure, HTTP Basic Authentication and token support, with later error handling, a conda build integration and a pixi and rattler build setup.</p><p>From November the focus moved to docs: conda-sphinx-theme was adopted in conda-libmamba-solver, conda-project, conda-build, conda and conda-docs (eight PRs merged in W48 alone), followed by GoatCounter analytics through the theme. The quarter closed with a `test_create.py` refactor, and the last two weeks (W51 and W52) had no recorded activity.</p><p style="margin-top:12px"><span class="chip">conda-auth</span><span class="chip">docs-tooling</span><span class="chip">conda-sphinx-theme</span></p></section>
+<div class="tiles">
+<div class="tile"><div class="v">30</div><div class="l">PRs merged</div><div class="d up">+19 vs previous</div></div>
+<div class="tile"><div class="v"><span class="add">+12,098</span><br><span class="del">−2,292</span></div><div class="l">Lines changed</div></div>
+<div class="tile"><div class="v">11</div><div class="l">Reviews on 4 PRs</div><div class="d up">+3 vs previous</div></div>
+<div class="tile"><div class="v">25</div><div class="l">Comments in 16 threads</div><div class="d up">+20 vs previous</div></div>
+<div class="tile"><div class="v">5</div><div class="l">People supported</div></div>
+<div class="tile"><div class="v">11</div><div class="l">Repos touched</div></div>
+</div>
+<section class="card"><h2>Top accomplishments</h2>
+<div class="item"><div class="t">conda-auth authentication</div><div class="why">Merged HTTP Basic Authentication, token support, the docs site, tests and better keyring error handling, and added conda build commands to the pre_command hook.</div><div class="m"><a href="https://github.com/conda-incubator/conda-auth/pull/11">link</a> <a href="https://github.com/conda-incubator/conda-auth/pull/16">link</a> <a href="https://github.com/conda-incubator/conda-auth/pull/13">link</a> <a href="https://github.com/conda-incubator/conda-auth/pull/18">link</a> <a href="https://github.com/conda-incubator/conda-auth/pull/29">link</a></div></div>
+<div class="item"><div class="t">conda-sphinx-theme rollout</div><div class="why">Adopted the shared docs theme in conda, conda-build, conda-docs, conda-libmamba-solver, conda-project and conda-auth, including release branches.</div><div class="m"><a href="https://github.com/conda/conda/pull/13298">link</a> <a href="https://github.com/conda/conda/pull/13331">link</a> <a href="https://github.com/conda/conda-build/pull/5067">link</a> <a href="https://github.com/conda/conda-docs/pull/900">link</a> <a href="https://github.com/conda/conda-libmamba-solver/pull/370">link</a> <a href="https://github.com/conda-incubator/conda-project/pull/143">link</a></div></div>
+<div class="item"><div class="t">Docs analytics</div><div class="why">Added GoatCounter support to the theme and enabled it in conda, conda-docs and conda-build.</div><div class="m"><a href="https://github.com/conda-incubator/conda-sphinx-theme/pull/9">link</a> <a href="https://github.com/conda/conda/pull/13384">link</a> <a href="https://github.com/conda/conda-docs/pull/914">link</a> <a href="https://github.com/conda/conda-build/pull/5093">link</a></div></div>
+<div class="item"><div class="t">Bug fixes and test cleanup</div><div class="why">Fixed `conda --debug`, a missing `anaconda` executable, broken docs redirects and refactored `test_create.py`.</div><div class="m"><a href="https://github.com/conda/conda/pull/13232">link</a> <a href="https://github.com/conda/conda-build/pull/5050">link</a> <a href="https://github.com/conda/conda/pull/13355">link</a> <a href="https://github.com/conda/conda/pull/13410">link</a></div></div>
+</section>
+<section class="card"><h2>Week by week</h2><p class="muted" style="margin-top:-6px">Click a bar to open that week.</p><div id="c-weekly" class="chart tall"></div></section>
+<div class="grid2">
+<section class="card"><h2>Lines added and removed</h2><div id="c-lines" class="chart"></div></section>
+<section class="card"><h2>Where the work went</h2><div id="c-repos" class="chart"></div><details><summary>Data table</summary><table><tr><th class="">Repo</th><th class="n">PRs merged</th><th class="n">Reviews</th><th class="n">Comments</th><th class="n">Issues</th></tr><tr><td class="">conda-incubator/conda-auth</td><td class="n">9</td><td class="n">7</td><td class="n">19</td><td class="n">18</td></tr><tr><td class="">conda/conda</td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">15</td></tr><tr><td class="">conda-incubator/conda-sphinx-theme</td><td class="n">2</td><td class="n">0</td><td class="n">5</td><td class="n">7</td></tr><tr><td class="">conda/conda-docs</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">9</td></tr><tr><td class="">conda/conda-build</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td class="n">4</td></tr><tr><td class="">conda/conda-dot-org</td><td class="n">0</td><td class="n">4</td><td class="n">1</td><td class="n">0</td></tr><tr><td class="">conda/conda-libmamba-solver</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class="">conda-incubator/conda-project</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class="">conda/conda-benchmarks</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class="">conda/conda-plugin-template</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class="">conda/infrastructure</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr></table></details></section>
+</div>
+<section class="card"><h2>Weekly breakdown</h2><table><tr><th class="">Week</th><th class="">Dates</th><th class="">Headline</th><th class="n">PRs</th><th class="n">Reviews</th><th class="n">Comments</th><th class="n">Issues</th></tr><tr><td class=""><a href="../weekly/2023-W40.html">2023-W40</a></td><td class="">02 Oct–08 Oct</td><td class="">Shipped conda-auth&#x27;s HTTP Basic Authentication, testing infrastructure and docs site in one week.</td><td class="n">3</td><td class="n">6</td><td class="n">11</td><td class="n">7</td></tr><tr><td class=""><a href="../weekly/2023-W41.html">2023-W41</a></td><td class="">09 Oct–15 Oct</td><td class="">Added a Codecov report to conda-auth.</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2023-W42.html">2023-W42</a></td><td class="">16 Oct–22 Oct</td><td class="">Added token support to conda-auth and reviewed three PRs, including a banner script and pre-commit for the website.</td><td class="n">1</td><td class="n">5</td><td class="n">2</td><td class="n">6</td></tr><tr><td class=""><a href="../weekly/2023-W43.html">2023-W43</a></td><td class="">23 Oct–29 Oct</td><td class="">Fixed `conda --debug` errors and improved conda-auth&#x27;s handling of unsupported keyrings.</td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">3</td></tr><tr><td class=""><a href="../weekly/2023-W44.html">2023-W44</a></td><td class="">30 Oct–05 Nov</td><td class="">Moved conda-auth to pixi and rattler build and fixed a conda-build `anaconda` executable bug.</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class=""><a href="../weekly/2023-W45.html">2023-W45</a></td><td class="">06 Nov–12 Nov</td><td class="">Started the conda-sphinx-theme rollout, beginning with conda-libmamba-solver.</td><td class="n">1</td><td class="n">0</td><td class="n">3</td><td class="n">9</td></tr><tr><td class=""><a href="../weekly/2023-W46.html">2023-W46</a></td><td class="">13 Nov–19 Nov</td><td class="">Extended conda-sphinx-theme to conda-libmamba-solver and conda-project.</td><td class="n">3</td><td class="n">0</td><td class="n">1</td><td class="n">5</td></tr><tr><td class=""><a href="../weekly/2023-W47.html">2023-W47</a></td><td class="">20 Nov–26 Nov</td><td class="">Fixed broken documentation redirects and closed three conda-docs improvement issues.</td><td class="n">3</td><td class="n">0</td><td class="n">3</td><td class="n">7</td></tr><tr><td class=""><a href="../weekly/2023-W48.html">2023-W48</a></td><td class="">27 Nov–03 Dec</td><td class="">Merged eight PRs rolling conda-sphinx-theme and a front page redesign into conda, conda-build and conda-docs.</td><td class="n">8</td><td class="n">0</td><td class="n">2</td><td class="n">13</td></tr><tr><td class=""><a href="../weekly/2023-W49.html">2023-W49</a></td><td class="">04 Dec–10 Dec</td><td class="">Added GoatCounter analytics to conda, conda-build, conda-docs and the docs theme.</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">3</td></tr><tr><td class=""><a href="../weekly/2023-W50.html">2023-W50</a></td><td class="">11 Dec–17 Dec</td><td class="">Refactored `test_create.py` and moved conda-auth to conda-sphinx-theme.</td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td class="n">4</td></tr><tr><td class=""><a href="../weekly/2023-W51.html">2023-W51</a></td><td class="">18 Dec–24 Dec</td><td class="">Quiet week: no recorded GitHub activity (holiday or off-GitHub work).</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2023-W52.html">2023-W52</a></td><td class="">25 Dec–31 Dec</td><td class="">Quiet week: no recorded GitHub activity (holiday or off-GitHub work).</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table></section>
+<section class="card"><h2>Engagement and growth</h2>
+<p>11 reviews on 4 PRs and 25 comments in 16 threads, including a 6-review README thread and reviews of the website banner script and token support.</p>
+<ul class="clean"><li>Adopted a shared docs theme across many repos</li><li>Merged PRs rose from 11 to 30 against Q3</li></ul>
+</section>
+<footer>Generated 22 Dec 2026 14:32 by ghjournal from GitHub activity. Counts cover public activity visible to the token used, limited to conda, conda-incubator.</footer>
+</div>
+<script type="application/json" id="report-data">{"charts": [{"id": "c-weekly", "kind": "stacked", "x": ["W40", "W41", "W42", "W43", "W44", "W45", "W46", "W47", "W48", "W49", "W50", "W51", "W52"], "links": {"W40": "../weekly/2023-W40.html", "W41": "../weekly/2023-W41.html", "W42": "../weekly/2023-W42.html", "W43": "../weekly/2023-W43.html", "W44": "../weekly/2023-W44.html", "W45": "../weekly/2023-W45.html", "W46": "../weekly/2023-W46.html", "W47": "../weekly/2023-W47.html", "W48": "../weekly/2023-W48.html", "W49": "../weekly/2023-W49.html", "W50": "../weekly/2023-W50.html", "W51": "../weekly/2023-W51.html", "W52": "../weekly/2023-W52.html"}, "series": [{"name": "PRs merged", "slot": 0, "values": [3, 1, 1, 2, 2, 1, 3, 3, 8, 4, 2, 0, 0]}, {"name": "Reviews", "slot": 1, "values": [6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"name": "Comments", "slot": 2, "values": [11, 0, 2, 2, 0, 3, 1, 3, 2, 0, 1, 0, 0]}, {"name": "Issues", "slot": 3, "values": [7, 0, 6, 3, 1, 9, 5, 7, 13, 3, 4, 0, 0]}]}, {"id": "c-lines", "kind": "diverging", "x": ["W40", "W41", "W42", "W43", "W44", "W45", "W46", "W47", "W48", "W49", "W50", "W51", "W52"], "links": {"W40": "../weekly/2023-W40.html", "W41": "../weekly/2023-W41.html", "W42": "../weekly/2023-W42.html", "W43": "../weekly/2023-W43.html", "W44": "../weekly/2023-W44.html", "W45": "../weekly/2023-W45.html", "W46": "../weekly/2023-W46.html", "W47": "../weekly/2023-W47.html", "W48": "../weekly/2023-W48.html", "W49": "../weekly/2023-W49.html", "W50": "../weekly/2023-W50.html", "W51": "../weekly/2023-W51.html", "W52": "../weekly/2023-W52.html"}, "add": [1205, 36, 860, 190, 7959, 150, 207, 26, 957, 348, 160, 0, 0], "del": [146, 22, 594, 61, 105, 68, 71, 5, 1056, 12, 152, 0, 0]}, {"id": "c-repos", "kind": "hbar", "y": ["conda-incubator/conda-auth", "conda/conda", "conda-incubator/conda-sphinx-theme", "conda/conda-docs", "conda/conda-build", "conda/conda-dot-org", "conda/conda-libmamba-solver", "conda-incubator/conda-project", "conda/conda-benchmarks", "conda/conda-plugin-template", "conda/infrastructure"], "series": [{"name": "PRs merged", "values": [9, 7, 2, 2, 5, 0, 4, 1, 0, 0, 0], "slot": 0}, {"name": "Reviews", "values": [7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0], "slot": 1}, {"name": "Comments", "values": [19, 0, 5, 0, 0, 1, 0, 0, 0, 0, 0], "slot": 2}, {"name": "Issues", "values": [18, 15, 7, 9, 4, 0, 1, 1, 1, 1, 1], "slot": 3}]}]}</script>
+<script>
+(function(){
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const slots = ['--s1','--s2','--s3','--s4'];
+function base(extra){
+  const l = {paper_bgcolor:v('--surface'), plot_bgcolor:v('--surface'),
+    font:{family:v('--font-body')||'system-ui,-apple-system,"Segoe UI",sans-serif', color:v('--ink-2'), size:12},
+    margin:{l:44,r:12,t:36,b:36}, bargap:0.35, barcornerradius:4,
+    hoverlabel:{bgcolor:v('--surface'), bordercolor:v('--axis'), font:{color:v('--ink')}},
+    legend:{orientation:'h', x:0, y:1.02, yanchor:'bottom', traceorder:'normal', font:{color:v('--ink-2'), size:11}},
+    xaxis:{showgrid:false, linecolor:v('--axis'), tickcolor:v('--axis'), zeroline:false, fixedrange:true},
+    yaxis:{gridcolor:v('--grid'), zeroline:false, rangemode:'tozero', fixedrange:true, separatethousands:true}};
+  return Object.assign(l, extra||{});
+}
+const cfg = {displayModeBar:false, responsive:true};
+function stackMax(series, n){let m=0; for(let i=0;i<n;i++){m=Math.max(m, series.reduce((a,s)=>a+(s.values[i]||0),0));} return m;}
+function intAxis(ax, max){ if(max<=6){ax.dtick=1; ax.tick0=0;} ax.tickformat=',d'; return ax; }
+function stacked(c){
+  const traces = c.series.map((s,i)=>({type:'bar', name:s.name, x:c.x, y:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y:,} '+s.name.toLowerCase()+'<extra></extra>', customdata:c.hover}));
+  Plotly.react(c.id, traces, base({barmode:'stack', hovermode:'x unified',
+    yaxis:intAxis(base().yaxis, stackMax(c.series, c.x.length)),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function hbar(c){
+  const traces = c.series.map(s=>({type:'bar', orientation:'h', name:s.name, y:c.y, x:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y}: %{x:,} '+s.name.toLowerCase()+'<extra></extra>'}));
+  Plotly.react(c.id, traces, base({barmode:'stack', margin:{l:Math.min(260, 8+7*Math.max(...c.y.map(s=>s.length))), r:12, t:36, b:30},
+    yaxis:{autorange:'reversed', showgrid:false, linecolor:v('--axis'), fixedrange:true, automargin:false},
+    xaxis:intAxis({gridcolor:v('--grid'), zeroline:false, fixedrange:true, separatethousands:true}, stackMax(c.series, c.y.length))}), cfg);
+}
+function diverging(c){
+  const traces = [
+    {type:'bar', name:'Lines added', x:c.x, y:c.add, marker:{color:v('--div-up')}, hovertemplate:'+%{y:,} lines<extra></extra>'},
+    {type:'bar', name:'Lines removed', x:c.x, y:c.del.map(d=>-d), marker:{color:v('--div-down')}, hovertemplate:'%{y:,} lines<extra></extra>'}];
+  Plotly.react(c.id, traces, base({barmode:'relative', hovermode:'x unified',
+    yaxis:Object.assign(base().yaxis,{rangemode:'normal', zeroline:true, zerolinecolor:v('--axis')}),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function heat(c){
+  const scale = ['--seq0','--seq1','--seq2','--seq3','--seq4','--seq5'].map((n,i,a)=>[i/(a.length-1), v(n)]);
+  Plotly.react(c.id, [{type:'heatmap', z:c.z, x:c.x, y:c.y, text:c.text, colorscale:scale, xgap:3, ygap:3,
+    hovertemplate:'%{text}<extra></extra>', colorbar:{thickness:10, outlinewidth:0, tickfont:{color:v('--ink-2')}, title:{text:'actions', side:'right', font:{color:v('--ink-2')}}}}],
+    base({margin:{l:40,r:12,t:12,b:36}, yaxis:{autorange:'reversed', showgrid:false, fixedrange:true, linecolor:'rgba(0,0,0,0)'},
+      xaxis:{showgrid:false, fixedrange:true, type:'category', tickangle:-45, tickfont:{size:10}, linecolor:'rgba(0,0,0,0)'}}), cfg);
+  hookClicks(c);
+}
+function hookClicks(c){
+  if(!c.links) return;
+  const el = document.getElementById(c.id);
+  el.on && el.on('plotly_click', ev => {const p = ev.points[0]; const href = c.links[p.x]; if(href) location.href = href;});
+}
+const kinds = {stacked, hbar, diverging, heat};
+function draw(){ if(!window.Plotly){document.querySelectorAll('.chart').forEach(e=>e.innerHTML='<p class=muted>Charts need plotly.js, which could not be loaded.</p>');return;}
+  R.charts.forEach(c => { if(document.getElementById(c.id)) kinds[c.kind](c); }); }
+draw();
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener && mq.addEventListener('change', draw);
+const btn = document.getElementById('theme');
+if(btn){ btn.addEventListener('click', ()=>{ const root=document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : mq.matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; try{localStorage.setItem('ghj-theme', root.dataset.theme);}catch(e){} draw(); }); }
+})();
+</script>
+</body></html>
