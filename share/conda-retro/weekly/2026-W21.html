@@ -59,6 +59,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .add{color:var(--good)}.del{color:var(--bad)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .qgrid .card{margin:0}
+.about-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.about-link .q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+border:1.5px solid var(--accent);font-size:12px;line-height:1}
+.about dt{font-weight:600;margin-top:14px}.about dd{margin:2px 0 0}
 footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
 @media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
 
@@ -82,7 +86,7 @@ th{font-weight:600}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
 </head><body><div class="wrap">
-<nav class="top"><a href="../index.html">All reports</a> · <a href="../quarterly/2026-Q2.html">2026-Q2</a> · <a href="2026-W20.html">← 2026-W20</a> · <a href="2026-W22.html">2026-W22 →</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<nav class="top"><a href="../index.html">All reports</a> · <a href="../quarterly/2026-Q2.html">2026-Q2</a> · <a href="2026-W20.html">← 2026-W20</a> · <a href="2026-W22.html">2026-W22 →</a> · <a class="about-link" href="../about.html"><span class="q">?</span>How this is calculated</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
 <p class="eyebrow">conda · Weekly report · 2026-W21</p>
 <h1>travishathaway: Mon 18 May – Sun 24 May 2026</h1>
 <p class="sub">conda, conda-incubator</p>
@@ -122,7 +126,7 @@ th{font-weight:600}
 <div class="item"><div class="t"><a href="https://github.com/conda/conda/issues/16131">Latest conda release breaks Miniconda&#x27;s uninstall workflow under certain conditions</a></div><div class="m">Opened · conda/conda#16131</div></div>
 <div class="item"><div class="t"><a href="https://github.com/conda/governance/issues/391">Request to join communications team</a></div><div class="m">Opened · conda/governance#391</div></div>
 </section></div>
-<footer>Generated 22 Dec 2026 14:44 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only.</footer>
+<footer>Generated 23 Dec 2026 09:03 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only. <a href="../about.html">How these numbers are calculated</a>.</footer>
 </div>
 <script type="application/json" id="report-data">{"charts": [{"id": "c-daily", "kind": "stacked", "x": ["Mon 18", "Tue 19", "Wed 20", "Thu 21", "Fri 22", "Sat 23", "Sun 24"], "series": [{"name": "PRs merged", "values": [0, 0, 2, 1, 0, 0, 0], "slot": 0}, {"name": "Reviews", "values": [0, 0, 0, 0, 0, 0, 0], "slot": 1}, {"name": "Comments", "values": [1, 2, 2, 1, 0, 0, 0], "slot": 2}, {"name": "Issues", "values": [1, 0, 2, 0, 0, 0, 0], "slot": 3}]}, {"id": "c-repos", "kind": "hbar", "y": ["conda/conda", "conda-incubator/conda-tree", "conda/governance", "conda/conda-pypi"], "series": [{"name": "PRs merged", "values": [1, 1, 0, 1], "slot": 0}, {"name": "Reviews", "values": [0, 0, 0, 0], "slot": 1}, {"name": "Comments", "values": [3, 2, 1, 0], "slot": 2}, {"name": "Issues", "values": [1, 0, 1, 1], "slot": 3}]}]}</script>
 <script>

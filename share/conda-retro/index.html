@@ -59,6 +59,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .add{color:var(--good)}.del{color:var(--bad)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .qgrid .card{margin:0}
+.about-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.about-link .q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+border:1.5px solid var(--accent);font-size:12px;line-height:1}
+.about dt{font-weight:600;margin-top:14px}.about dd{margin:2px 0 0}
 footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
 @media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
 
@@ -82,7 +86,7 @@ th{font-weight:600}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
 </head><body><div class="wrap">
-<nav class="top"><a href="../../index.html">All profiles</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<nav class="top"><a href="../../index.html">All profiles</a> · <a class="about-link" href="about.html"><span class="q">?</span>How this is calculated</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
 <p class="eyebrow">Work journal · travishathaway</p><h1>conda reports</h1>
 <p class="sub">5 years in review · conda, conda-incubator</p>
 <section class="card"><h2>Activity by quarter</h2><div id="c-overview" class="chart"></div><p class="muted">Click a bar to open that year.</p></section>
@@ -109,7 +113,7 @@ td.hl{max-width:520px}
 .years .chips{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
 .years .open{margin:0;font-weight:600}
 </style>
-<footer>Generated 22 Dec 2026 15:13 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only.</footer>
+<footer>Generated 23 Dec 2026 09:03 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only. <a href="about.html">How these numbers are calculated</a>.</footer>
 </div>
 <script type="application/json" id="report-data">{"charts": [{"id": "c-overview", "kind": "stacked", "x": ["2022 Q1", "2022 Q2", "2022 Q3", "2022 Q4", "2023 Q1", "2023 Q2", "2023 Q3", "2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4"], "links": {"2022 Q1": "yearly/2022.html", "2022 Q2": "yearly/2022.html", "2022 Q3": "yearly/2022.html", "2022 Q4": "yearly/2022.html", "2023 Q1": "yearly/2023.html", "2023 Q2": "yearly/2023.html", "2023 Q3": "yearly/2023.html", "2023 Q4": "yearly/2023.html", "2024 Q1": "yearly/2024.html", "2024 Q2": "yearly/2024.html", "2024 Q3": "yearly/2024.html", "2024 Q4": "yearly/2024.html", "2025 Q1": "yearly/2025.html", "2025 Q2": "yearly/2025.html", "2025 Q3": "yearly/2025.html", "2025 Q4": "yearly/2025.html", "2026 Q1": "yearly/2026.html", "2026 Q2": "yearly/2026.html", "2026 Q3": "yearly/2026.html", "2026 Q4": "yearly/2026.html"}, "series": [{"name": "PRs merged", "slot": 0, "values": [1, 6, 12, 12, 15, 28, 11, 30, 12, 11, 8, 8, 12, 19, 10, 9, 8, 18, 17, 30]}, {"name": "Reviews", "slot": 1, "values": [4, 0, 0, 3, 4, 18, 8, 11, 2, 5, 3, 1, 0, 3, 1, 14, 50, 29, 92, 113]}, {"name": "Comments", "slot": 2, "values": [4, 0, 0, 2, 19, 47, 5, 25, 8, 11, 3, 3, 6, 1, 6, 23, 55, 58, 66, 148]}, {"name": "Issues", "slot": 3, "values": [3, 16, 27, 36, 30, 29, 21, 58, 21, 16, 13, 11, 14, 20, 19, 26, 30, 41, 40, 36]}]}]}</script>
 <script>

@@ -59,6 +59,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .add{color:var(--good)}.del{color:var(--bad)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .qgrid .card{margin:0}
+.about-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.about-link .q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+border:1.5px solid var(--accent);font-size:12px;line-height:1}
+.about dt{font-weight:600;margin-top:14px}.about dd{margin:2px 0 0}
 footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
 @media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
 
@@ -82,7 +86,7 @@ th{font-weight:600}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
 </head><body><div class="wrap">
-<nav class="top"><a href="../index.html">All reports</a> · <a href="../quarterly/2026-Q3.html">2026-Q3</a> · <a href="2026-W30.html">← 2026-W30</a> · <a href="2026-W32.html">2026-W32 →</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<nav class="top"><a href="../index.html">All reports</a> · <a href="../quarterly/2026-Q3.html">2026-Q3</a> · <a href="2026-W30.html">← 2026-W30</a> · <a href="2026-W32.html">2026-W32 →</a> · <a class="about-link" href="../about.html"><span class="q">?</span>How this is calculated</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
 <p class="eyebrow">conda · Weekly report · 2026-W31</p>
 <h1>travishathaway: Mon 27 Jul – Sun 02 Aug 2026</h1>
 <p class="sub">conda, conda-incubator</p>
@@ -112,7 +116,7 @@ th{font-weight:600}
 </section><section class="card"><h2>Issues</h2>
 <div class="item"><div class="t"><a href="https://github.com/conda/conda/issues/16324">Create Q3 plan for Event Based Reporter Backend</a></div><div class="m">Closed · conda/conda#16324</div></div>
 </section></div>
-<footer>Generated 22 Dec 2026 14:44 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only.</footer>
+<footer>Generated 23 Dec 2026 09:03 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only. <a href="../about.html">How these numbers are calculated</a>.</footer>
 </div>
 <script type="application/json" id="report-data">{"charts": [{"id": "c-daily", "kind": "stacked", "x": ["Mon 27", "Tue 28", "Wed 29", "Thu 30", "Fri 31", "Sat 01", "Sun 02"], "series": [{"name": "PRs merged", "values": [0, 0, 0, 0, 0, 0, 0], "slot": 0}, {"name": "Reviews", "values": [0, 0, 0, 0, 0, 0, 0], "slot": 1}, {"name": "Comments", "values": [0, 0, 0, 0, 0, 0, 0], "slot": 2}, {"name": "Issues", "values": [1, 0, 0, 0, 0, 0, 0], "slot": 3}]}, {"id": "c-repos", "kind": "hbar", "y": ["conda/conda"], "series": [{"name": "PRs merged", "values": [0], "slot": 0}, {"name": "Reviews", "values": [0], "slot": 1}, {"name": "Comments", "values": [0], "slot": 2}, {"name": "Issues", "values": [1], "slot": 3}]}]}</script>
 <script>

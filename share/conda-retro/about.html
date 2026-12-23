@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · conda</title>
+<script>try{const t=localStorage.getItem('ghj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#ffffff;--ink:#191919;--ink-2:#666666;
+--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--accent:#257de0;--good:#006c10;--bad:#b42324;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--div-up:#257de0;--div-down:#ec4647;
+--seq0:#f1f6fd;--seq1:#cce3fd;--seq2:#84b9f3;--seq3:#338ced;--seq4:#1b64be;--seq5:#0e3d7e}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#0b0b0b;
+--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--accent:#338ced;--good:#53c556;--bad:#eb6263;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+--div-up:#338ced;--div-down:#eb6263;--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;
+--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--accent:#338ced;--good:#53c556;--bad:#eb6263;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--div-up:#338ced;--div-down:#eb6263;
+--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2);margin-bottom:22px}
+nav.top .sp{flex:1}
+.theme{border:1px solid var(--ring);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.eyebrow{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:0 0 22px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--ink-2);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.hero{border-left:4px solid var(--accent)}
+.hero .headline{font-size:19px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.hero p{margin:0 0 10px}
+.muted{color:var(--ink-2)}
+.pending{color:var(--ink-2);font-style:italic}
+ul.clean{margin:6px 0 0;padding-left:20px}ul.clean li{margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650;line-height:1.1}
+.tile .l{font-size:13px;color:var(--ink-2);margin-top:4px}
+.tile .d{font-size:12px;margin-top:4px;color:var(--ink-2)}
+.tile .d.up{color:var(--good)}.tile .d.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.grid2{margin-bottom:18px}.grid2 .card{margin:0}
+.chart{width:100%;height:300px}
+.chart.tall{height:380px}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item{padding:10px 0;border-bottom:1px solid var(--grid)}.item:last-child{border-bottom:0}
+.item .t{font-weight:550}
+.item .m{font-size:13px;color:var(--ink-2)}
+.item .why{margin-top:4px}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--ring);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;color:var(--ink-2)}
+.add{color:var(--good)}.del{color:var(--bad)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.qgrid .card{margin:0}
+.about-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.about-link .q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+border:1.5px solid var(--accent);font-size:12px;line-height:1}
+.about dt{font-weight:600;margin-top:14px}.about dd{margin:2px 0 0}
+footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
+@media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
+
+/* Custom report styling: loaded via "custom_css" in config.json and inlined into every page. */
+@font-face{font-family:'Nunito';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/nunito/nunito-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/nunito/nunito-extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-semibold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('https://cdn.jsdelivr.net/gh/travishathaway/conda-revealjs-template@819ba12aa514e618a4eae3ba5f1df0fd10b88240/packages/reveal.js-conda-theme/src/fonts/open-sans/open-sans-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--page:#f7f8f7;--surface:#ffffff;--ink:#181c17;--ink-2:#545c52;--grid:#eef0ee;--axis:#c2c8c1;--ring:#dde1dd;--accent:#2a6f1b;--good:#2a6f1b;--bad:#b42324;--s1:#379022;--s2:#8a5a00;--s3:#1eb59a;--s4:#545c52;--div-up:#379022;--div-down:#ec4647;--seq0:#ebf7e9;--seq1:#bfe4b6;--seq2:#a5d999;--seq3:#43b02a;--seq4:#2a6f1b;--seq5:#112d0b;--gradient-primary:linear-gradient(94.57deg,#43b02a 2.23%,#1eb59a 66.08%);--font-body:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--font-heading:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#0d0f0c;--surface:#181c17;--ink:#f7f8f7;--ink-2:#c2c8c1;--grid:#262b25;--axis:#3d443b;--ring:#262b25;--accent:#43b02a;--good:#a5d999;--bad:#eb6263;--s1:#43b02a;--s2:#e0b062;--s3:#1eb59a;--s4:#98a196;--div-up:#43b02a;--div-down:#eb6263;--seq0:#262b25;--seq1:#1e5013;--seq2:#2a6f1b;--seq3:#379022;--seq4:#43b02a;--seq5:#a5d999}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d0f0c;--surface:#181c17;--ink:#f7f8f7;--ink-2:#c2c8c1;--grid:#262b25;--axis:#3d443b;--ring:#262b25;--accent:#43b02a;--good:#a5d999;--bad:#eb6263;--s1:#43b02a;--s2:#e0b062;--s3:#1eb59a;--s4:#98a196;--div-up:#43b02a;--div-down:#eb6263;--seq0:#262b25;--seq1:#1e5013;--seq2:#2a6f1b;--seq3:#379022;--seq4:#43b02a;--seq5:#a5d999}
+body{font-family:var(--font-body)}
+h1,h2,h3,.tile .v{font-family:var(--font-heading);font-weight:800}
+h1::after{content:'';display:block;width:96px;height:5px;border-radius:3px;background:var(--gradient-primary);margin:12px 0 4px}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+.hero{border-left-color:var(--accent)}
+.card,.tile{border-radius:12px}
+th{font-weight:600}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
+</head><body><div class="wrap">
+<nav class="top"><a href="index.html">All reports</a><span class="sp"></span><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<div class="about"><p class="eyebrow">conda · About these reports</p>
+<h1>How this report is calculated</h1>
+<p class="sub">Every number is a count of GitHub activity, computed by code from the GitHub API. The written headlines and highlights are the only parts a person or an AI wrote.</p>
+<section class="card"><h2>This profile</h2><dl><dt>Account</dt><dd>travishathaway</dd><dt>Scope</dt><dd>conda, conda-incubator. Nothing outside it is counted.</dd><dt>Timezone</dt><dd>Europe/Berlin. Days and weeks start and end at midnight in this zone.</dd><dt>Visibility</dt><dd>Public activity only, unless a page says <strong>INCLUDES PRIVATE ACTIVITY</strong> in its footer.</dd></dl></section>
+<section class="card"><h2>Where the data comes from</h2><p>For each week the collector asks GitHub which pull requests, reviews, comments and issues belong to your account, then checks each review and comment against its own timestamp. Search results are only a way to find candidates: a review or comment counts in the week it was actually written, even if its thread was active in other weeks. The results are saved as JSON next to the reports and every page is rendered from that saved data, so re-rendering never changes a number.</p></section>
+<section class="card"><h2>Weeks, quarters and years</h2><p>Weeks are ISO weeks, Monday to Sunday. A week belongs to the quarter and year that contain its Thursday, so a week straddling New Year sits in whichever year holds most of its days. Quarter and year figures are sums of the weekly figures, except people and repos, which are distinct counts.</p></section>
+<section class="card"><h2>What each number means</h2><dl><dt>PRs merged</dt><dd>Pull requests you authored that were merged during the week (GitHub search <code>is:pr author:YOU merged:WEEK</code>). Each counts in the week it was merged, whenever it was opened.</dd><dt>Lines changed</dt><dd>Additions and deletions summed over those merged PRs, as GitHub reports them for the PR (generated or vendored files are included).</dd><dt>Median time to merge</dt><dd>For each merged PR, the hours from when it was opened to when it was merged; the median of those. Not shown when nothing merged.</dd><dt>Reviews</dt><dd>Reviews you submitted on other people's PRs, in the week each review was submitted. Approvals, change requests and review-only comments each count once per submitted review. Reviews of your own PRs are excluded.</dd><dt>PRs reviewed</dt><dd>The number of distinct PRs those reviews were on. The tile reads “Reviews on N PRs”.</dd><dt>Comments</dt><dd>Every comment you wrote, counted one by one, in the week it was written. This includes conversation comments on issues and PRs (including your own) and inline review comments on PR code. The text of a review summary is part of the review, not a separate comment.</dd><dt>Threads</dt><dd>The number of issues and PRs those comments were on. The tile reads “Comments in N threads”.</dd><dt>People supported</dt><dd>Distinct other people whose PRs you reviewed or whose issues and PRs you commented on. You are never counted. On quarter and year pages this is the number of distinct people across all weeks, not the sum of the weekly figures.</dd><dt>Repos touched</dt><dd>Distinct repositories with a merged PR, a review, a comment, or an issue you opened or closed. Weekly pages also count repos where you only had an open PR, so a week's number can be slightly higher than the same repos counted on a quarter or year page.</dd><dt>Issues</dt><dd>Issues you opened that week, plus issues assigned to you that were closed that week.</dd><dt>In progress</dt><dd>Your open PRs that had any activity during the week. They are listed but are not part of the charts or totals.</dd></dl></section>
+<section class="card"><h2>Charts and tables</h2><dl><dt>Activity by day</dt><dd>Merged PRs, reviews, comments and issues (opened and closed) per day. Each action is placed on the day of its own timestamp in the profile's timezone.</dd><dt>Where the work went</dt><dd>The same actions grouped by repository, for the ten busiest repos on a week (twelve on a quarter or year).</dd><dt>Week by week and the activity calendar</dt><dd>Quarter and year pages stack each week's actions. Weeks that were never collected show as empty and are labelled “not collected”, so a gap in a chart may be a gap in the data. The year calendar shows all actions per day.</dd><dt>Change vs previous</dt><dd>A quarter page compares its totals with the previous quarter when that quarter has been collected.</dd></dl></section>
+<section class="card"><h2>Written summaries</h2><p>Headlines, highlights, impact notes and the quarter and year narratives are written from a text digest of the collected data, usually by Claude. They are interpretation, not measurement. If a sentence and a number disagree, trust the number and the linked PRs.</p></section>
+<section class="card"><h2>What these numbers do not tell you</h2><ul class="clean"><li>Counts are raw activity, not a measure of quality, effort or impact. A one-line comment counts the same as a long design discussion, and a tiny PR counts the same as a large one.</li><li>Only what the collection token could see is counted. By default that means public repositories only; private activity is excluded unless the owner chose to include it, and pages that include it say so.</li><li>Only the profile's orgs and repos are counted. Activity elsewhere on GitHub does not appear.</li><li>Not counted: GitHub Discussions, commit comments, reactions, pushes without a PR, and review requests that were never answered.</li><li>Threads are found through GitHub search, which returns at most 1,000 results per query. The collection log warns when a week reaches that limit.</li><li>Bots are not treated specially, but only comments written by your own account are counted.</li><li>A week still in progress is marked “partial” and its numbers can change when it is collected again.</li></ul></section></div>
+<footer>Generated 23 Dec 2026 09:03 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda, conda-incubator, public activity only.</footer>
+</div>
+<script type="application/json" id="report-data">{"charts": []}</script>
+<script>
+(function(){
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const slots = ['--s1','--s2','--s3','--s4'];
+function base(extra){
+  const l = {paper_bgcolor:v('--surface'), plot_bgcolor:v('--surface'),
+    font:{family:v('--font-body')||'system-ui,-apple-system,"Segoe UI",sans-serif', color:v('--ink-2'), size:12},
+    margin:{l:44,r:12,t:36,b:36}, bargap:0.35, barcornerradius:4,
+    hoverlabel:{bgcolor:v('--surface'), bordercolor:v('--axis'), font:{color:v('--ink')}},
+    legend:{orientation:'h', x:0, y:1.02, yanchor:'bottom', traceorder:'normal', font:{color:v('--ink-2'), size:11}},
+    xaxis:{showgrid:false, linecolor:v('--axis'), tickcolor:v('--axis'), zeroline:false, fixedrange:true},
+    yaxis:{gridcolor:v('--grid'), zeroline:false, rangemode:'tozero', fixedrange:true, separatethousands:true}};
+  return Object.assign(l, extra||{});
+}
+const cfg = {displayModeBar:false, responsive:true};
+function stackMax(series, n){let m=0; for(let i=0;i<n;i++){m=Math.max(m, series.reduce((a,s)=>a+(s.values[i]||0),0));} return m;}
+function intAxis(ax, max){ if(max<=6){ax.dtick=1; ax.tick0=0;} ax.tickformat=',d'; return ax; }
+function stacked(c){
+  const traces = c.series.map((s,i)=>({type:'bar', name:s.name, x:c.x, y:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y:,} '+s.name.toLowerCase()+'<extra></extra>', customdata:c.hover}));
+  Plotly.react(c.id, traces, base({barmode:'stack', hovermode:'x unified',
+    yaxis:intAxis(base().yaxis, stackMax(c.series, c.x.length)),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function hbar(c){
+  const traces = c.series.map(s=>({type:'bar', orientation:'h', name:s.name, y:c.y, x:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y}: %{x:,} '+s.name.toLowerCase()+'<extra></extra>'}));
+  Plotly.react(c.id, traces, base({barmode:'stack', margin:{l:Math.min(260, 8+7*Math.max(...c.y.map(s=>s.length))), r:12, t:36, b:30},
+    yaxis:{autorange:'reversed', showgrid:false, linecolor:v('--axis'), fixedrange:true, automargin:false},
+    xaxis:intAxis({gridcolor:v('--grid'), zeroline:false, fixedrange:true, separatethousands:true}, stackMax(c.series, c.y.length))}), cfg);
+}
+function diverging(c){
+  const traces = [
+    {type:'bar', name:'Lines added', x:c.x, y:c.add, marker:{color:v('--div-up')}, hovertemplate:'+%{y:,} lines<extra></extra>'},
+    {type:'bar', name:'Lines removed', x:c.x, y:c.del.map(d=>-d), marker:{color:v('--div-down')}, hovertemplate:'%{y:,} lines<extra></extra>'}];
+  Plotly.react(c.id, traces, base({barmode:'relative', hovermode:'x unified',
+    yaxis:Object.assign(base().yaxis,{rangemode:'normal', zeroline:true, zerolinecolor:v('--axis')}),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function heat(c){
+  const scale = ['--seq0','--seq1','--seq2','--seq3','--seq4','--seq5'].map((n,i,a)=>[i/(a.length-1), v(n)]);
+  Plotly.react(c.id, [{type:'heatmap', z:c.z, x:c.x, y:c.y, text:c.text, colorscale:scale, xgap:3, ygap:3,
+    hovertemplate:'%{text}<extra></extra>', colorbar:{thickness:10, outlinewidth:0, tickfont:{color:v('--ink-2')}, title:{text:'actions', side:'right', font:{color:v('--ink-2')}}}}],
+    base({margin:{l:40,r:12,t:12,b:36}, yaxis:{autorange:'reversed', showgrid:false, fixedrange:true, linecolor:'rgba(0,0,0,0)'},
+      xaxis:{showgrid:false, fixedrange:true, type:'category', tickangle:-45, tickfont:{size:10}, linecolor:'rgba(0,0,0,0)'}}), cfg);
+  hookClicks(c);
+}
+function hookClicks(c){
+  if(!c.links) return;
+  const el = document.getElementById(c.id);
+  el.on && el.on('plotly_click', ev => {const p = ev.points[0]; const href = c.links[p.x]; if(href) location.href = href;});
+}
+const kinds = {stacked, hbar, diverging, heat};
+function draw(){ if(!window.Plotly){document.querySelectorAll('.chart').forEach(e=>e.innerHTML='<p class=muted>Charts need plotly.js, which could not be loaded.</p>');return;}
+  R.charts.forEach(c => { if(document.getElementById(c.id)) kinds[c.kind](c); }); }
+draw();
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener && mq.addEventListener('change', draw);
+const btn = document.getElementById('theme');
+if(btn){ btn.addEventListener('click', ()=>{ const root=document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : mq.matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; try{localStorage.setItem('ghj-theme', root.dataset.theme);}catch(e){} draw(); }); }
+})();
+</script>
+</body></html>
