@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-Q2 · conda-forge</title>
+<script>try{const t=localStorage.getItem('ghj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#ffffff;--ink:#191919;--ink-2:#666666;
+--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--accent:#257de0;--good:#006c10;--bad:#b42324;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--div-up:#257de0;--div-down:#ec4647;
+--seq0:#f1f6fd;--seq1:#cce3fd;--seq2:#84b9f3;--seq3:#338ced;--seq4:#1b64be;--seq5:#0e3d7e}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#0b0b0b;
+--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--accent:#338ced;--good:#53c556;--bad:#eb6263;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
+--div-up:#338ced;--div-down:#eb6263;--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink-2:#9c9c9c;
+--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--accent:#338ced;--good:#53c556;--bad:#eb6263;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--div-up:#338ced;--div-down:#eb6263;
+--seq0:#202833;--seq1:#0e3d7e;--seq2:#1757ac;--seq3:#2370cd;--seq4:#519ced;--seq5:#b6d5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+nav.top{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2);margin-bottom:22px}
+nav.top .sp{flex:1}
+.theme{border:1px solid var(--ring);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.eyebrow{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:0 0 22px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--ink-2);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+.hero{border-left:4px solid var(--accent)}
+.hero .headline{font-size:19px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.hero p{margin:0 0 10px}
+.muted{color:var(--ink-2)}
+.pending{color:var(--ink-2);font-style:italic}
+ul.clean{margin:6px 0 0;padding-left:20px}ul.clean li{margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650;line-height:1.1}
+.tile .l{font-size:13px;color:var(--ink-2);margin-top:4px}
+.tile .d{font-size:12px;margin-top:4px;color:var(--ink-2)}
+.tile .d.up{color:var(--good)}.tile .d.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.grid2{margin-bottom:18px}.grid2 .card{margin:0}
+.chart{width:100%;height:300px}
+.chart.tall{height:380px}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--ink-2)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item{padding:10px 0;border-bottom:1px solid var(--grid)}.item:last-child{border-bottom:0}
+.item .t{font-weight:550}
+.item .m{font-size:13px;color:var(--ink-2)}
+.item .why{margin-top:4px}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--ring);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;color:var(--ink-2)}
+.add{color:var(--good)}.del{color:var(--bad)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.qgrid .card{margin:0}
+.made-with{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.made-with:hover{color:var(--accent)}
+.made-with svg{flex:none}
+.about-link{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.about-link .q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+border:1.5px solid var(--accent);font-size:12px;line-height:1}
+.about dt{font-weight:600;margin-top:14px}.about dd{margin:2px 0 0}
+footer{margin-top:34px;font-size:12px;color:var(--ink-2)}
+@media print{nav.top .theme{display:none}.card,.tile{break-inside:avoid}}
+
+/* conda-forge report theme: brand colours and type from
+   https://github.com/travishathaway/conda-forge-staged-recipe-presentation (theme/conda-forge.css),
+   mapped onto the report's colour variables. Loaded via "custom_css" on the conda-forge profile. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+:root{color-scheme:light;--page:#f2f9f8;--surface:#ffffff;--ink:#1b1b1b;--ink-2:#4b5c59;--grid:#e3efed;--axis:#b9cfcb;--ring:#d3e6e3;--accent:#008478;--good:#388e3c;--bad:#d84315;--s1:#008478;--s2:#ef6c00;--s3:#1976d2;--s4:#8a9895;--div-up:#008478;--div-down:#d84315;--seq0:#e0f2f1;--seq1:#b2dfdb;--seq2:#80cbc4;--seq3:#26a69a;--seq4:#00796b;--seq5:#004d40;--gradient-primary:linear-gradient(60deg,#00695c 20%,#26a69a 80%);--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-heading:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#1b1b1b;--surface:#232827;--ink:#f1f6f5;--ink-2:#a6c1bd;--grid:#2c3634;--axis:#475552;--ring:#33403e;--accent:#4db6ac;--good:#81c784;--bad:#ff8a65;--s1:#4db6ac;--s2:#ffa040;--s3:#7fb4ea;--s4:#8fa5a1;--div-up:#4db6ac;--div-down:#ff8a65;--seq0:#14201e;--seq1:#004d40;--seq2:#00695c;--seq3:#00897b;--seq4:#4db6ac;--seq5:#b2dfdb}}
+:root[data-theme=dark]{color-scheme:dark;--page:#1b1b1b;--surface:#232827;--ink:#f1f6f5;--ink-2:#a6c1bd;--grid:#2c3634;--axis:#475552;--ring:#33403e;--accent:#4db6ac;--good:#81c784;--bad:#ff8a65;--s1:#4db6ac;--s2:#ffa040;--s3:#7fb4ea;--s4:#8fa5a1;--div-up:#4db6ac;--div-down:#ff8a65;--seq0:#14201e;--seq1:#004d40;--seq2:#00695c;--seq3:#00897b;--seq4:#4db6ac;--seq5:#b2dfdb}
+body{font-family:var(--font-body)}
+h1,h2,h3,.tile .v{font-family:var(--font-heading);font-weight:700;letter-spacing:-.015em}
+h1::after{content:'';display:block;width:110px;height:6px;border-radius:999px;background:var(--gradient-primary);margin:12px 0 4px}
+.eyebrow{font-family:var(--font-heading);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+.hero{border-left-color:var(--accent)}
+.card,.tile{border-radius:16px}
+th{font-family:var(--font-heading);font-weight:600}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.3.1/plotly.min.js"></script>
+</head><body><div class="wrap">
+<nav class="top"><a href="../index.html">All reports</a> · <a href="../yearly/2026.html">2026 in review</a> · <a href="2026-Q1.html">← 2026-Q1</a> · <a href="2026-Q3.html">2026-Q3 →</a> · <a class="about-link" href="../about.html"><span class="q">?</span>How this is calculated</a><span class="sp"></span><a class="made-with" href="https://github.com/travishathaway/github-work-journal" title="How these reports are generated"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Made with github-work-journal</a><button class="theme" id="theme" type="button">Light / dark</button></nav>
+<p class="eyebrow">conda-forge · Quarterly review · 2026-Q2</p>
+<h1>travishathaway: 2026 Q2</h1>
+<p class="sub">Mon 30 Mar – Sun 28 Jun 2026 · 13 of 13 weeks collected · conda-forge</p>
+<section class="card hero"><p class="headline">Took on the OpenStreetMap packages</p><p>The quarter began with protobuf support for postgis, motivated by vector tiles, and reviews of conda-workspaces and conda-global recipes where the user offered to co-maintain. In April a bugfix made the postgis extension findable on osx-arm64.</p><p>May brought linux-aarch64 builds to pyosmium, libosmium and protozero in a single week. The osm2pgsql recipe finally merged, and osmium-tool moved to the v1 format and to conda-forge libraries after the user asked to become a maintainer.</p><p>A Windows build of postgis was investigated and ruled out as not feasible without changes to PostGIS itself. Merged PRs rose from 8 to 10 and reviews from 7 to 18.</p><p style="margin-top:12px"><span class="chip">osmium stack</span><span class="chip">postgis</span><span class="chip">ARM support</span><span class="chip">maintainership</span></p></section>
+<div class="tiles">
+<div class="tile"><div class="v">10</div><div class="l">PRs merged</div><div class="d up">+2 vs previous</div></div>
+<div class="tile"><div class="v"><span class="add">+1,533</span><br><span class="del">−424</span></div><div class="l">Lines changed</div></div>
+<div class="tile"><div class="v">18</div><div class="l">Reviews on 15 PRs</div><div class="d up">+11 vs previous</div></div>
+<div class="tile"><div class="v">27</div><div class="l">Comments in 17 threads</div><div class="d up">+13 vs previous</div></div>
+<div class="tile"><div class="v">12</div><div class="l">People supported</div></div>
+<div class="tile"><div class="v">11</div><div class="l">Repos touched</div></div>
+</div>
+<section class="card"><h2>Top accomplishments</h2>
+<div class="item"><div class="t">ARM Linux builds across the osmium stack</div><div class="why">linux-aarch64 for pyosmium, libosmium and protozero, followed by a libboost fix for libosmium.</div><div class="m"><a href="https://github.com/conda-forge/pyosmium-feedstock/pull/4">link</a> <a href="https://github.com/conda-forge/libosmium-feedstock/pull/6">link</a> <a href="https://github.com/conda-forge/protozero-feedstock/pull/3">link</a> <a href="https://github.com/conda-forge/libosmium-feedstock/pull/8">link</a></div></div>
+<div class="item"><div class="t">postgis: protobuf support and an osx-arm64 bugfix</div><div class="why">Protobuf support for tooling like martin, and a fix for the postgis extension not being found on Apple silicon.</div><div class="m"><a href="https://github.com/conda-forge/postgis-feedstock/pull/146">link</a> <a href="https://github.com/conda-forge/postgis-feedstock/pull/148">link</a></div></div>
+<div class="item"><div class="t">osm2pgsql and osmium-tool</div><div class="why">Merged the osm2pgsql recipe and its replication packaging, and updated osmium-tool to v1 format and conda-forge libraries.</div><div class="m"><a href="https://github.com/conda-forge/staged-recipes/pull/31749">link</a> <a href="https://github.com/conda-forge/osm2pgsql-feedstock/pull/4">link</a> <a href="https://github.com/conda-forge/osmium-tool-feedstock/pull/20">link</a> <a href="https://github.com/conda-forge/osmium-tool-feedstock/pull/22">link</a></div></div>
+</section>
+<section class="card"><h2>Week by week</h2><p class="muted" style="margin-top:-6px">Click a bar to open that week.</p><div id="c-weekly" class="chart tall"></div></section>
+<div class="grid2">
+<section class="card"><h2>Lines added and removed</h2><div id="c-lines" class="chart"></div></section>
+<section class="card"><h2>Where the work went</h2><div id="c-repos" class="chart"></div><details><summary>Data table</summary><table><tr><th class="">Repo</th><th class="n">PRs merged</th><th class="n">Reviews</th><th class="n">Comments</th><th class="n">Issues</th></tr><tr><td class="">conda-forge/staged-recipes</td><td class="n">1</td><td class="n">12</td><td class="n">14</td><td class="n">0</td></tr><tr><td class="">conda-forge/postgis-feedstock</td><td class="n">2</td><td class="n">0</td><td class="n">6</td><td class="n">0</td></tr><tr><td class="">conda-forge/libosmium-feedstock</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0</td></tr><tr><td class="">conda-forge/osmium-tool-feedstock</td><td class="n">1</td><td class="n">0</td><td class="n">4</td><td class="n">0</td></tr><tr><td class="">conda-forge/pyosmium-feedstock</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td></tr><tr><td class="">conda-forge/osm2pgsql-feedstock</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr><tr><td class="">conda-forge/conda-workspaces-feedstock</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr><tr><td class="">conda-forge/conda-global-feedstock</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr><tr><td class="">conda-forge/protozero-feedstock</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class="">conda-forge/conda-forge.github.io</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td class="">conda-forge/admin-requests</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table></details></section>
+</div>
+<section class="card"><h2>Weekly breakdown</h2><table><tr><th class="">Week</th><th class="">Dates</th><th class="">Headline</th><th class="n">PRs</th><th class="n">Reviews</th><th class="n">Comments</th><th class="n">Issues</th></tr><tr><td class=""><a href="../weekly/2026-W14.html">2026-W14</a></td><td class="">30 Mar–05 Apr</td><td class="">Added protobuf to postgis and joined two recipes as co-maintainer</td><td class="n">1</td><td class="n">5</td><td class="n">5</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W15.html">2026-W15</a></td><td class="">06 Apr–12 Apr</td><td class="">No recorded public activity in conda-forge this week</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W16.html">2026-W16</a></td><td class="">13 Apr–19 Apr</td><td class="">No recorded public activity in conda-forge this week</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W17.html">2026-W17</a></td><td class="">20 Apr–26 Apr</td><td class="">No recorded public activity in conda-forge this week</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W18.html">2026-W18</a></td><td class="">27 Apr–03 May</td><td class="">Fixed postgis extension loading on osx-arm64</td><td class="n">1</td><td class="n">0</td><td class="n">3</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W19.html">2026-W19</a></td><td class="">04 May–10 May</td><td class="">Brought linux-aarch64 builds to the osmium stack</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W20.html">2026-W20</a></td><td class="">11 May–17 May</td><td class="">No recorded public activity in conda-forge this week</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W21.html">2026-W21</a></td><td class="">18 May–24 May</td><td class="">Approved the pyhardisp recipe</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W22.html">2026-W22</a></td><td class="">25 May–31 May</td><td class="">Merged the osm2pgsql recipe and gave up on Windows PostGIS</td><td class="n">1</td><td class="n">3</td><td class="n">6</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W23.html">2026-W23</a></td><td class="">01 Jun–07 Jun</td><td class="">Converted osmium-tool to the v1 recipe format and proposed clearer submission docs</td><td class="n">1</td><td class="n">1</td><td class="n">7</td><td class="n">1</td></tr><tr><td class=""><a href="../weekly/2026-W24.html">2026-W24</a></td><td class="">08 Jun–14 Jun</td><td class="">Fixed the aarch64 libboost build for libosmium</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W25.html">2026-W25</a></td><td class="">15 Jun–21 Jun</td><td class="">Added the osm2pgsql-replication output and reviewed new recipes</td><td class="n">1</td><td class="n">4</td><td class="n">3</td><td class="n">0</td></tr><tr><td class=""><a href="../weekly/2026-W26.html">2026-W26</a></td><td class="">22 Jun–28 Jun</td><td class="">Packaged osm2pgsql-replication properly</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></table></section>
+<section class="card"><h2>Engagement and growth</h2>
+<p>18 reviews on 15 PRs and 27 comments in 17 threads, including approvals of staged-recipes submissions and an offer to co-maintain conda-workspaces.</p>
+</section>
+<footer>Generated 23 Dec 2026 17:41 by ghjournal from GitHub activity. Counts cover GitHub activity visible to the token used, limited to conda-forge, public activity only. <a href="../about.html">How these numbers are calculated</a>.</footer>
+</div>
+<script type="application/json" id="report-data">{"charts": [{"id": "c-weekly", "kind": "stacked", "x": ["W14", "W15", "W16", "W17", "W18", "W19", "W20", "W21", "W22", "W23", "W24", "W25", "W26"], "links": {"W14": "../weekly/2026-W14.html", "W15": "../weekly/2026-W15.html", "W16": "../weekly/2026-W16.html", "W17": "../weekly/2026-W17.html", "W18": "../weekly/2026-W18.html", "W19": "../weekly/2026-W19.html", "W20": "../weekly/2026-W20.html", "W21": "../weekly/2026-W21.html", "W22": "../weekly/2026-W22.html", "W23": "../weekly/2026-W23.html", "W24": "../weekly/2026-W24.html", "W25": "../weekly/2026-W25.html", "W26": "../weekly/2026-W26.html"}, "series": [{"name": "PRs merged", "slot": 0, "values": [1, 0, 0, 0, 1, 3, 0, 0, 1, 1, 1, 1, 1]}, {"name": "Reviews", "slot": 1, "values": [5, 0, 0, 0, 0, 4, 0, 1, 3, 1, 0, 4, 0]}, {"name": "Comments", "slot": 2, "values": [5, 0, 0, 0, 3, 3, 0, 0, 6, 7, 0, 3, 0]}, {"name": "Issues", "slot": 3, "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]}]}, {"id": "c-lines", "kind": "diverging", "x": ["W14", "W15", "W16", "W17", "W18", "W19", "W20", "W21", "W22", "W23", "W24", "W25", "W26"], "links": {"W14": "../weekly/2026-W14.html", "W15": "../weekly/2026-W15.html", "W16": "../weekly/2026-W16.html", "W17": "../weekly/2026-W17.html", "W18": "../weekly/2026-W18.html", "W19": "../weekly/2026-W19.html", "W20": "../weekly/2026-W20.html", "W21": "../weekly/2026-W21.html", "W22": "../weekly/2026-W22.html", "W23": "../weekly/2026-W23.html", "W24": "../weekly/2026-W24.html", "W25": "../weekly/2026-W25.html", "W26": "../weekly/2026-W26.html"}, "add": [164, 0, 0, 0, 12, 583, 0, 0, 239, 52, 81, 6, 396], "del": [89, 0, 0, 0, 8, 132, 0, 0, 0, 70, 27, 0, 98]}, {"id": "c-repos", "kind": "hbar", "y": ["conda-forge/staged-recipes", "conda-forge/postgis-feedstock", "conda-forge/libosmium-feedstock", "conda-forge/osmium-tool-feedstock", "conda-forge/pyosmium-feedstock", "conda-forge/osm2pgsql-feedstock", "conda-forge/conda-workspaces-feedstock", "conda-forge/conda-global-feedstock", "conda-forge/protozero-feedstock", "conda-forge/conda-forge.github.io", "conda-forge/admin-requests"], "series": [{"name": "PRs merged", "values": [1, 2, 2, 1, 1, 1, 0, 0, 1, 0, 1], "slot": 0}, {"name": "Reviews", "values": [12, 0, 2, 0, 1, 1, 1, 1, 0, 0, 0], "slot": 1}, {"name": "Comments", "values": [14, 6, 2, 4, 1, 0, 0, 0, 0, 0, 0], "slot": 2}, {"name": "Issues", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "slot": 3}]}]}</script>
+<script>
+(function(){
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const slots = ['--s1','--s2','--s3','--s4'];
+function base(extra){
+  const l = {paper_bgcolor:v('--surface'), plot_bgcolor:v('--surface'),
+    font:{family:v('--font-body')||'system-ui,-apple-system,"Segoe UI",sans-serif', color:v('--ink-2'), size:12},
+    margin:{l:44,r:12,t:36,b:36}, bargap:0.35, barcornerradius:4,
+    hoverlabel:{bgcolor:v('--surface'), bordercolor:v('--axis'), font:{color:v('--ink')}},
+    legend:{orientation:'h', x:0, y:1.02, yanchor:'bottom', traceorder:'normal', font:{color:v('--ink-2'), size:11}},
+    xaxis:{showgrid:false, linecolor:v('--axis'), tickcolor:v('--axis'), zeroline:false, fixedrange:true},
+    yaxis:{gridcolor:v('--grid'), zeroline:false, rangemode:'tozero', fixedrange:true, separatethousands:true}};
+  return Object.assign(l, extra||{});
+}
+const cfg = {displayModeBar:false, responsive:true};
+function stackMax(series, n){let m=0; for(let i=0;i<n;i++){m=Math.max(m, series.reduce((a,s)=>a+(s.values[i]||0),0));} return m;}
+function intAxis(ax, max){ if(max<=6){ax.dtick=1; ax.tick0=0;} ax.tickformat=',d'; return ax; }
+function stacked(c){
+  const traces = c.series.map((s,i)=>({type:'bar', name:s.name, x:c.x, y:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y:,} '+s.name.toLowerCase()+'<extra></extra>', customdata:c.hover}));
+  Plotly.react(c.id, traces, base({barmode:'stack', hovermode:'x unified',
+    yaxis:intAxis(base().yaxis, stackMax(c.series, c.x.length)),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function hbar(c){
+  const traces = c.series.map(s=>({type:'bar', orientation:'h', name:s.name, y:c.y, x:s.values,
+    marker:{color:v(slots[s.slot]), line:{color:v('--surface'), width:2}},
+    hovertemplate:'%{y}: %{x:,} '+s.name.toLowerCase()+'<extra></extra>'}));
+  Plotly.react(c.id, traces, base({barmode:'stack', margin:{l:Math.min(260, 8+7*Math.max(...c.y.map(s=>s.length))), r:12, t:36, b:30},
+    yaxis:{autorange:'reversed', showgrid:false, linecolor:v('--axis'), fixedrange:true, automargin:false},
+    xaxis:intAxis({gridcolor:v('--grid'), zeroline:false, fixedrange:true, separatethousands:true}, stackMax(c.series, c.y.length))}), cfg);
+}
+function diverging(c){
+  const traces = [
+    {type:'bar', name:'Lines added', x:c.x, y:c.add, marker:{color:v('--div-up')}, hovertemplate:'+%{y:,} lines<extra></extra>'},
+    {type:'bar', name:'Lines removed', x:c.x, y:c.del.map(d=>-d), marker:{color:v('--div-down')}, hovertemplate:'%{y:,} lines<extra></extra>'}];
+  Plotly.react(c.id, traces, base({barmode:'relative', hovermode:'x unified',
+    yaxis:Object.assign(base().yaxis,{rangemode:'normal', zeroline:true, zerolinecolor:v('--axis')}),
+    xaxis:Object.assign(base().xaxis,{type:'category', tickangle:c.x.length>20?-45:0, tickfont:{size:c.x.length>20?10:12}})}), cfg);
+  hookClicks(c);
+}
+function heat(c){
+  const scale = ['--seq0','--seq1','--seq2','--seq3','--seq4','--seq5'].map((n,i,a)=>[i/(a.length-1), v(n)]);
+  Plotly.react(c.id, [{type:'heatmap', z:c.z, x:c.x, y:c.y, text:c.text, colorscale:scale, xgap:3, ygap:3,
+    hovertemplate:'%{text}<extra></extra>', colorbar:{thickness:10, outlinewidth:0, tickfont:{color:v('--ink-2')}, title:{text:'actions', side:'right', font:{color:v('--ink-2')}}}}],
+    base({margin:{l:40,r:12,t:12,b:36}, yaxis:{autorange:'reversed', showgrid:false, fixedrange:true, linecolor:'rgba(0,0,0,0)'},
+      xaxis:{showgrid:false, fixedrange:true, type:'category', tickangle:-45, tickfont:{size:10}, linecolor:'rgba(0,0,0,0)'}}), cfg);
+  hookClicks(c);
+}
+function hookClicks(c){
+  if(!c.links) return;
+  const el = document.getElementById(c.id);
+  el.on && el.on('plotly_click', ev => {const p = ev.points[0]; const href = c.links[p.x]; if(href) location.href = href;});
+}
+const kinds = {stacked, hbar, diverging, heat};
+function draw(){ if(!window.Plotly){document.querySelectorAll('.chart').forEach(e=>e.innerHTML='<p class=muted>Charts need plotly.js, which could not be loaded.</p>');return;}
+  R.charts.forEach(c => { if(document.getElementById(c.id)) kinds[c.kind](c); }); }
+draw();
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener && mq.addEventListener('change', draw);
+const btn = document.getElementById('theme');
+if(btn){ btn.addEventListener('click', ()=>{ const root=document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme==='dark' : mq.matches;
+  root.dataset.theme = dark ? 'light' : 'dark'; try{localStorage.setItem('ghj-theme', root.dataset.theme);}catch(e){} draw(); }); }
+})();
+</script>
+</body></html>
